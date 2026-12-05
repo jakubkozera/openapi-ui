@@ -1,6 +1,9 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  test: {
+    setupFiles: ["./react/test-setup.ts"],
+  },
   plugins: [
     {
       name: "parameter-layout",

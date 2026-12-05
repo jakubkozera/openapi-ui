@@ -2,14 +2,12 @@
 
 ## Architecture
 
-- `src/core/react/`: active React application, plain JavaScript with JSX.
+- `src/core/react/`: active React application (`.tsx`/`.ts`/`.js` with Vite + Vitest).
 - `src/core/js/codeApiGenerators/` and `src/core/js/codeSnippets.js`: reused ES-module generators.
-- Other old `src/core/js/` and `src/core/css/` files are retired UI implementations and are not loaded.
 - `src/c-sharp/OpenApiUi/Lib/`: ASP.NET Core middleware, targeting .NET 6, 8, 9 and 10.
 - `src/vsc-extension/openapi-ui/src/`: TypeScript extension and webview HTTP/storage bridge.
 - `src/c-sharp/OpenApiUi.Sample/`: local sample API referencing the local library project.
 
-Do not introduce new UI behavior into retired DOM modules or load their global scripts.
 Use React components, controlled state and imported modules, not global event handlers.
 See `src/core/README.md` for feature details, persistence contracts and limitations.
 
