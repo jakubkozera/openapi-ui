@@ -6,7 +6,7 @@ on:
       - "src/core/**"
       - ".github/workflows/core-tests.yml"
   push:
-    branches: [master]
+    branches: [master, main]
     paths:
       - "src/core/**"
 

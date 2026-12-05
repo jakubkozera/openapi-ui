@@ -1,0 +1,19 @@
+{
+  "name": "OpenAPI UI Demo",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm ci --prefix src/core",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "OpenAPI UI (Vite)",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.copilot-chat"
+      ]
+    }
+  }
+}
