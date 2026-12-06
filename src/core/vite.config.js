@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   test: {
-    setupFiles: ["./react/test-setup.ts"],
+    setupFiles: ["./test-setup.ts"],
   },
   plugins: [
     {
@@ -11,7 +11,7 @@ export default defineConfig({
         return [
           {
             tag: "link",
-            attrs: { rel: "stylesheet", href: "/react/parameter-layout.css" },
+            attrs: { rel: "stylesheet", href: "/styles/parameter-layout.css" },
             injectTo: "head",
           },
         ];

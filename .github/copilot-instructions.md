@@ -2,8 +2,7 @@
 
 ## Architecture
 
-- `src/core/react/`: active React application (`.tsx`/`.ts`/`.js` with Vite + Vitest).
-- `src/core/js/codeApiGenerators/` and `src/core/js/codeSnippets.js`: reused ES-module generators.
+- `src/core/`: active React application (`.tsx`/`.ts`/`.js` with Vite + Vitest), organized into `features/`, `components/`, `lib/` (including `lib/generators/`), and `styles/`.
 - `src/c-sharp/OpenApiUi/Lib/`: ASP.NET Core middleware, targeting .NET 6, 8, 9 and 10.
 - `src/vsc-extension/openapi-ui/src/`: TypeScript extension and webview HTTP/storage bridge.
 - `src/c-sharp/OpenApiUi.Sample/`: local sample API referencing the local library project.
@@ -59,7 +58,7 @@ including narrow webviews, standalone mobile, theme changes and session restorat
 
 ## Styling
 
-Use semantic custom properties from `react/styles.css`, not hard-coded component colors
+Use semantic custom properties from `styles/styles.css`, not hard-coded component colors
 or old Tailwind classes. Standalone has System, Light, Graphite and High contrast themes.
 VS Code maps semantic colors to `--vscode-*` variables and owns the current theme. Keep
 light, dark and both high-contrast webviews usable, including live theme changes.

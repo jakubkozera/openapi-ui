@@ -8,7 +8,7 @@ async function run() {
   await build({ demo, sync: false });
   fs.appendFileSync(
     path.join(directory, "bundle.css"),
-    `\n${fs.readFileSync(path.join(__dirname, "react/parameter-layout.css"), "utf8")}`,
+    `\n${fs.readFileSync(path.join(__dirname, "styles/parameter-layout.css"), "utf8")}`,
   );
 
   if (!demo) {

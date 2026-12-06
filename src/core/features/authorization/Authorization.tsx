@@ -1,15 +1,15 @@
 import React, { useState } from "react";
 import { KeyRound, LogOut } from "lucide-react";
-import { credentialPresent, resolveRef, securitySchemes } from "./api";
+import { credentialPresent, resolveRef, securitySchemes } from "../../lib/api";
 import {
   authorizationUrl,
   completeAuthorization,
   defaultClientId,
   discoverOidc,
   requestToken,
-} from "./oauth";
-import { Markdown } from "./ui";
-import type { Credentials, Notify, OpenApiDocument, Operation } from "./types";
+} from "../../lib/oauth";
+import { Markdown } from "../../components";
+import type { Credentials, Notify, OpenApiDocument, Operation } from "../../types";
 
 interface AuthorizationProps {
   spec: OpenApiDocument;

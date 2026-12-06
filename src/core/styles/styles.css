@@ -191,8 +191,8 @@ details[open] > summary .expand-chevron { transform: rotate(90deg); }
 .sidebar-resizer::after { content: ''; position: absolute; top: 0; bottom: 0; left: 1px; width: 1px; background: var(--border); opacity: .55; }
 .sidebar-resizer:hover::after, .sidebar-resizer:focus-visible::after { background: var(--focus); opacity: 1; }
 .sidebar-heading { display: flex; justify-content: space-between; align-items: center; padding: 14px 14px 7px; }
-.search-field { flex-direction: row; align-items: center; margin: 4px 12px 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); padding-left: 8px; color: var(--muted); }
-.search-field input { width: 100%; border: none; background: transparent; font-size: 12px; }
+.search-field { display: flex; flex-direction: row; align-items: center; margin: 4px 12px 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); padding-left: 8px; color: var(--muted); }
+.search-field input { flex: 1; min-width: 0; border: none; background: transparent; font-size: 12px; }
 .search-field .icon-button { width: 26px; height: 26px; min-height: 26px; padding: 4px; margin-right: 2px; }
 .sidebar-filters { display: flex; align-items: center; justify-content: space-between; padding: 0 12px 10px; gap: 8px; }
 .sidebar-filters select { font-size: 11px; padding: 4px 7px; background: var(--vscode-input-background, var(--surface)); color: var(--vscode-input-foreground, var(--text)); flex: 1; }

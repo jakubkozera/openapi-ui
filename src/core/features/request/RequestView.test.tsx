@@ -9,7 +9,7 @@ import {
   within,
 } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { getOperations, makeDraft } from "./api";
+import { getOperations, makeDraft } from "../../lib/api";
 import { RequestView } from "./RequestView";
 
 afterEach(cleanup);

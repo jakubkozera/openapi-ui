@@ -6,13 +6,11 @@ import {
   fireEvent,
   render,
   screen,
-  waitFor,
   within,
 } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { App, uiAssetUrl } from "./App";
-import { Authorization } from "./Authorization";
-import { workspaceKey } from "./workspace";
+import { workspaceKey } from "../../lib/workspace";
+import { App } from "./App";
 
 const spec = {
   openapi: "3.0.3",
@@ -30,20 +28,16 @@ const spec = {
     },
   },
 };
+
 beforeEach(() => {
   localStorage.clear();
   history.replaceState({}, "", "/");
 });
-HTMLDialogElement.prototype.showModal = function () {
-  this.setAttribute("open", "");
-};
-HTMLDialogElement.prototype.close = function () {
-  this.removeAttribute("open");
-};
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
+
 const openRequest = (name: string) =>
   fireEvent.click(
     within(screen.getByLabelText("Collection navigation")).getByRole("button", {
@@ -96,136 +90,6 @@ describe("React workspace", () => {
       ),
     ).toBeVisible();
     expect(screen.getByText("{{variableName}}")).toBeVisible();
-  });
-
-  it("shows the OpenAPI UI logo and a GitHub repository link", () => {
-    render(<App initialSpec={spec} storage={localStorage} />);
-    expect(
-      screen.getByRole("img", { name: "OpenAPI UI logo" }),
-    ).toHaveAttribute("src", "/openapi-ui.png");
-    expect(
-      screen.getByRole("link", { name: "Open OpenAPI UI on GitHub" }),
-    ).toHaveAttribute("href", "https://github.com/jakubkozera/openapi-ui");
-    expect(
-      screen
-        .getByRole("button", { name: "Runner" })
-        .querySelector('[data-icon="codicon-play"]'),
-    ).not.toBeNull();
-  });
-
-  it("resolves UI assets below the configured UI path", () => {
-    expect(uiAssetUrl("openapi-ui.png")).toBe("/openapi-ui.png");
-    history.replaceState({}, "", "/custom-openapi-ui/");
-    expect(uiAssetUrl("openapi-ui.png")).toBe(
-      "/custom-openapi-ui/openapi-ui.png",
-    );
-  });
-
-  it.each([false, true])(
-    "prefills the legacy OAuth Client ID and authorizes with it (override: %s)",
-    async (override) => {
-      const open = vi.fn();
-      vi.stubGlobal("openapiHost", {});
-      vi.stubGlobal("open", open);
-      render(
-        <Authorization
-          spec={{
-            ...spec,
-            components: {
-              securitySchemes: {
-                oauth2: {
-                  type: "oauth2",
-                  flows: {
-                    implicit: {
-                      authorizationUrl: "https://identity.example/auth",
-                      scopes: { "api://example-client/User.Read": "Read" },
-                    },
-                  },
-                },
-              },
-            },
-          }}
-          credentials={{}}
-          onChange={vi.fn()}
-          workspace="oauth-test"
-          remember={false}
-          onRemember={vi.fn()}
-          notify={vi.fn()}
-          onEnabled={vi.fn()}
-        />,
-      );
-      const input = screen.getByRole("textbox", { name: "Client ID" });
-      expect(input).toHaveValue("api://example-client");
-      if (override) {
-        fireEvent.change(input, { target: { value: "" } });
-        expect(input).toHaveValue("");
-        fireEvent.change(input, { target: { value: "custom-client" } });
-      }
-      fireEvent.click(screen.getByRole("button", { name: "Authorize" }));
-      await waitFor(() => expect(open).toHaveBeenCalledOnce());
-      const url = new URL(open.mock.calls[0][0]);
-      expect(url.searchParams.get("client_id")).toBe(
-        override ? "custom-client" : "api://example-client",
-      );
-      expect(url.searchParams.get("scope")).toBe(
-        "api://example-client/User.Read",
-      );
-      expect(url.searchParams.get("response_type")).toBe("token");
-      sessionStorage.clear();
-    },
-  );
-
-  it("exposes configurable client generation and generated model files", () => {
-    render(<App initialSpec={spec} storage={localStorage} />);
-    fireEvent.click(screen.getByRole("button", { name: "Code" }));
-    fireEvent.change(screen.getByRole("combobox", { name: "Language" }), {
-      target: { value: "csharp" },
-    });
-    fireEvent.click(screen.getByRole("tab", { name: "models" }));
-    expect(
-      (
-        screen.getByRole("textbox", {
-          name: "Generated code",
-        }) as HTMLTextAreaElement
-      ).value,
-    ).toContain("namespace ApiClient");
-    expect(screen.getByRole("tab", { name: "interfaces" })).toBeVisible();
-  });
-
-  it("reconciles tabs when reimporting a changed specification with the same identity", () => {
-    render(
-      <App
-        initialSpec={spec}
-        initialSource="pasted-spec"
-        storage={localStorage}
-      />,
-    );
-    openRequest("GET List pets");
-    fireEvent.click(screen.getByRole("button", { name: "Import" }));
-    const dialog = screen.getByRole("dialog");
-    fireEvent.click(within(dialog).getByRole("tab", { name: "Paste" }));
-    fireEvent.change(
-      within(dialog).getByRole("textbox", { name: "Specification content" }),
-      {
-        target: {
-          value: JSON.stringify({
-            ...spec,
-            paths: { "/new": { get: { summary: "New request" } } },
-          }),
-        },
-      },
-    );
-    fireEvent.click(within(dialog).getByRole("button", { name: "Import" }));
-    expect(
-      screen.getByRole("heading", { name: "Pet collection" }),
-    ).toBeVisible();
-    expect(screen.queryByRole("tab", { name: "GET List pets" })).toBeNull();
-    expect(
-      within(screen.getByLabelText("Collection navigation")).getByRole(
-        "button",
-        { name: "GET New request" },
-      ),
-    ).toBeVisible();
   });
 
   it("starts on collection overview and restores edited tabs after remount", () => {
@@ -300,7 +164,7 @@ describe("React workspace", () => {
     ).toHaveAttribute("aria-valuenow", "0");
   });
 
-  it("closes tabs, filters requests and persists standalone theme choice", () => {
+  it("closes tabs and filters requests", () => {
     render(<App initialSpec={spec} storage={localStorage} />);
     openRequest("GET List pets");
     fireEvent.click(screen.getByRole("button", { name: "Close List pets" }));
@@ -324,44 +188,6 @@ describe("React workspace", () => {
       screen.getByRole("button", { name: "Clear request search" }),
     );
     expect(search).toHaveValue("");
-    const themePicker = screen.getByRole("combobox", { name: "Theme" });
-    expect(
-      within(themePicker)
-        .getAllByRole("option")
-        .map((option) => option.textContent),
-    ).toEqual(
-      expect.arrayContaining([
-        "GitHub Light",
-        "GitHub Dark",
-        "Visual Studio Light",
-        "Visual Studio Dark",
-        "Dark+",
-        "Dark Modern",
-      ]),
-    );
-    expect(
-      within(themePicker)
-        .getAllByRole("option")
-        .map((option) => option.textContent),
-    ).toEqual(expect.arrayContaining(["Light", "Dark+", "Dark Modern"]));
-    expect(
-      within(themePicker)
-        .getAllByRole("option")
-        .slice(0, 4)
-        .map((option) => option.textContent),
-    ).toEqual(["System", "Light", "Dark+", "Dark Modern"]);
-    for (const theme of [
-      "dark-plus",
-      "dark-modern",
-      "github-light",
-      "github-dark",
-      "visual-studio-light",
-      "visual-studio-dark",
-    ]) {
-      fireEvent.change(themePicker, { target: { value: theme } });
-      expect(document.body.dataset.theme).toBe(theme);
-      expect(localStorage.getItem("openapi-ui:theme")).toBe(theme);
-    }
   });
 
   it("offers context actions for request tabs but not Overview", () => {

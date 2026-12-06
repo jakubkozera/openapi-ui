@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { ChevronsRight, PanelsTopLeft, Star, X } from "lucide-react";
-import { PlayIcon } from "./ui";
+import { PlayIcon } from "../../components";
 
 interface RequestTab {
   id: string;

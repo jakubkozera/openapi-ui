@@ -1,9 +1,12 @@
 # React Core
 
-The active UI lives in `react/`. React owns the collection overview, navigation,
-request tabs, forms, responses and tools. The old DOM-driven modules and CSS are
-not loaded. The C#, JavaScript/TypeScript and request snippet generators are reused
-as ES modules from `js/`.
+The React application lives directly in `src/core/`:
+
+- `main.tsx`, `types.ts`: application entry point and shared TypeScript types.
+- `features/`: domain-grouped UI features (`workspace/`, `request/`, `authorization/`, `runner/`, `overview/`, `variables/`, `history/`, `import/`, `code/`).
+- `components/`: reusable UI primitives (`CodeEditor`, `KeyValueEditor`, `Modal`, `Markdown`, `InfoTip`, `VariableInput`, etc.).
+- `lib/`: domain logic (`api.js`, `workspace.js`, `oauth.js`, `platform.js`, `variableDecorations.ts`) and `lib/generators/` (C#, JavaScript/TypeScript, and request snippet generators).
+- `styles/`: semantic CSS custom properties and layout stylesheets.
 
 ## Development
 

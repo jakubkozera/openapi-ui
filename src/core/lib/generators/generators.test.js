@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { CSharpApiGenerator } from "../js/codeApiGenerators/csharpApiClientGenerator";
-import { JavaScriptApiGenerator } from "../js/codeApiGenerators/javascriptApiClientGenerator";
-import { CodeSnippetGenerator } from "../js/codeSnippets";
+import { CSharpApiGenerator } from "./csharpApiClientGenerator";
+import { JavaScriptApiGenerator } from "./javascriptApiClientGenerator";
+import { CodeSnippetGenerator } from "./codeSnippets";
 
 const spec = {
   openapi: "3.0.3",

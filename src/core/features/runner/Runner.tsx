@@ -9,8 +9,8 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import { downloadBlob } from "./api";
-import { IconButton, Method, PlayIcon } from "./ui";
+import { downloadBlob } from "../../lib/api";
+import { IconButton, Method, PlayIcon } from "../../components";
 import type {
   Draft,
   Notify,
@@ -19,7 +19,7 @@ import type {
   ResponseData,
   SavedRequest,
   Variables,
-} from "./types";
+} from "../../types";
 
 interface RunnerProps {
   collections: RequestCollection[];

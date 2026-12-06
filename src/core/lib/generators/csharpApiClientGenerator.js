@@ -1,5 +1,5 @@
 // C# API Client Generator for openapi-ui
-import { resolveRef } from "../../react/api.js";
+import { resolveRef } from "../api.js";
 
 export class CSharpApiGenerator {
   constructor(options = {}) {

@@ -15,6 +15,15 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true
   },
-  "include": ["react/**/*", "js/**/*"],
+  "include": [
+    "main.tsx",
+    "types.ts",
+    "global.d.ts",
+    "vite-env.d.ts",
+    "test-setup.ts",
+    "lib/**/*",
+    "components/**/*",
+    "features/**/*"
+  ],
   "exclude": ["dist", "demo-dist", "node_modules"]
 }

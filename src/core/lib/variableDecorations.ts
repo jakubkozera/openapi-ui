@@ -1,6 +1,6 @@
 import type * as Monaco from "monaco-editor";
 import { variableReferences } from "./api";
-import type { KeyValueRow, Variables } from "./types";
+import type { KeyValueRow, Variables } from "../types";
 
 export function referenceDescription(reference: ReturnType<typeof variableReferences>[number]) {
   const heading = `${reference.output ? "Output variable" : "Variable"}: {{${reference.name}}}`;

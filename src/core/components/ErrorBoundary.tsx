@@ -1,11 +1,6 @@
 import React, { Component, type ErrorInfo, type ReactNode } from "react";
-import { createRoot } from "react-dom/client";
-import { App } from "./App";
-import "./styles.css";
-import "./code-font.css";
-import "./tab-context-menu.css";
 
-class ErrorBoundary extends Component<
+export class ErrorBoundary extends Component<
   { children: ReactNode },
   { error: Error | null }
 > {
@@ -26,16 +21,3 @@ class ErrorBoundary extends Component<
     return this.props.children;
   }
 }
-
-const configured = document.querySelector<HTMLMetaElement>(
-  'meta[name="openapi-source"]',
-)?.content;
-const source =
-  !configured || configured.startsWith("#") ? "swagger.json" : configured;
-const root = document.getElementById("root");
-if (!root) throw new Error("OpenAPI UI root element is missing.");
-createRoot(root).render(
-  <ErrorBoundary>
-    <App initialSource={source} />
-  </ErrorBoundary>,
-);
